@@ -92,6 +92,8 @@ public class MyDate {
     }
 
     public void setMonth(Months month) {
+        if (month == null || this.day > daysInMonth(month, this.year))
+            throw new IllegalArgumentException(ERR_INVALID_MONTH);
         this.month = month;
     }
 
